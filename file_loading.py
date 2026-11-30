@@ -1,9 +1,18 @@
-
+# ------------------------------------
+# 1. IMPORTS
+# ------------------------------------
 import os
 
+# ------------------------------------
+# 2. CONSTANTS
+# ------------------------------------
 DATA_FOLDER = "data"
 
+# ------------------------------------
+# 3. HELPER_FUNCTIONS
+# ------------------------------------
 def load_blosum(file_path):
+	""" Parse a substitution matrix file (.mat) into a dictionary. """
 	matrix = {}
 
 	with open(file_path, "r") as handle:
@@ -18,7 +27,9 @@ def load_blosum(file_path):
 
 	return matrix
 
+
 def load_fasta(file_path):
+	""" Parse a FASTA file (.fa or .fasta) and return a dictionary mapping sequence IDs to sequences. """
 	sequences = {}
 	current_id = None
 
@@ -37,7 +48,12 @@ def load_fasta(file_path):
 
 	return sequences
 
+
+# ------------------------------------
+# 4. LOADING_FUNCTION
+# ------------------------------------
 def load_data(filename):
+	""" Load either a substitution matrix or FASTA sequences from the data directory based on file extension. """
 	file_path = os.path.join(DATA_FOLDER, filename)
 
 	if filename.endswith(".mat"):
