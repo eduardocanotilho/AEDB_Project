@@ -1,6 +1,12 @@
+# ------------------------------------
+# 1. HELPER_FUNCTIONS
+# ------------------------------------
 def make_sub_matrix(match: int, mismatch: int, alphabet: str) -> dict:
+	""" BuildS a substitution matrix (dictionary) for a given alphabet. """
+
 	sub_matrix = {}
 
+	# Populate match and mismatch scores for every pair of characters
 	for char1 in alphabet:
 		sub_matrix[char1] = {}
 
@@ -14,30 +20,26 @@ def make_sub_matrix(match: int, mismatch: int, alphabet: str) -> dict:
 
 
 def score_column(char1: str, char2: str, sub_matrix: dict, gap: int) -> int:
+	""" Return the pairwise score between two aligned characters. """
 
-	if char1 == "-" and char2 == "-":
+	if char1 == "-" and char2 == "-": 							# Gap-gap pairs do not contribute to the score
 		return 0
 	elif char1 == "-" or char2 == "-":
 		return gap
-	elif char1 == "X" or char2 == "X":
+	elif char1 not in sub_matrix or char2 not in sub_matrix:	# For undefined letters (not in matrix) we defaulted to -1 (optional)
 		return -1
 	else:
 		return sub_matrix[char1][char2]
 
 
-def score_alignment(seq1: str, seq2: str, sub_matrix: dict, gap: int) -> int:
-	total = 0
-
-	for i in range(len(seq1)):
-		total += score_column(seq1[i], seq2[i], sub_matrix, gap)
-
-	return total
-
-
+# ------------------------------------
+# 2. SCORE_FUNCTION
+# ------------------------------------
 def score_msa(msa: list[list[str]], sub_matrix: dict, gap: int) -> int:
-
+	""" Compute the Sum-of-Pairs (SP) score across all columns and sequence pairs in an MSA. """
 	total = 0
-
+	
+	# Go over each column and sum the scores of all unique sequence pairs
 	for col in range(len(msa[0])):
 		for i in range(len(msa)):
 			for j in range(i + 1, len(msa)):
