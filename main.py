@@ -22,7 +22,7 @@ DNA_MISMATCH = -1	# Penalty for mismatching nucleotides
 DNA_GAP = -2		# Linear gap penalty, used with match/mismatch
 
 DNA_ALPHABET = "ACGT"
-FASTA_FILE = "test_sequences.fa"
+FASTA_FILE = "test_sequences.fa" # Input FASTA file located in the data/ folder
 
 # ------------------------------------
 # 3. HELPER_FUNCTIONS

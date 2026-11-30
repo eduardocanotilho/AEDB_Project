@@ -6,7 +6,7 @@ import os
 # ------------------------------------
 # 2. CONSTANTS
 # ------------------------------------
-DATA_FOLDER = "data"
+DATA_FOLDER = "data" # Default folder containing input FASTA and matrix files
 
 # ------------------------------------
 # 3. HELPER_FUNCTIONS
@@ -54,10 +54,13 @@ def load_fasta(file_path):
 # ------------------------------------
 def load_data(filename):
 	""" Load either a substitution matrix or FASTA sequences from the data directory based on file extension. """
-	file_path = os.path.join(DATA_FOLDER, filename)
+	if os.path.exists(filename):
+		file_path = filename
+	else:
+		file_path = os.path.join(DATA_FOLDER, filename)
 
-	if filename.endswith(".mat"):
+	if file_path.endswith(".mat"):
 		return load_blosum(file_path)
 
-	elif filename.endswith(".fa") or filename.endswith(".fasta"):
+	elif file_path.endswith(".fa") or file_path.endswith(".fasta"):
 		return load_fasta(file_path)
